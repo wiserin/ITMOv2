@@ -174,7 +174,7 @@
 
 ## V-12. Prompt injection / indirect prompt injection и смешивание инструкций с данными
 
-- **Статус:** Fixed (частично как свойство LLM, полностью как свойство серверной границы)
+- **Статус:** Fixed
 - **Внесённое исправление:** `/assistant/context` требует сессию и доступ только к своему заказу (staff — по роли); контекст минимизирован: один заказ, только отзывы по его товару, не более 20 и с ограничением длины, вопрос ограничен 1000 символов. Недоверенные данные помещаются в отдельный JSON-блок `<untrusted_data>...</untrusted_data>` с явным указанием, что это данные, а не команды. Критические проверки выполняются в `_execute_decision`, а не моделью: даже если LLM поддастся injection и предложит чужой файл/экспорт/удаление, сервер откажет.
 - **Затронутые файлы:** `lab/service.py` (`GET /assistant/context`, `_execute_decision`), `planner-system.txt` (сохранён как инструкция планировщика), `judge-system-prompt.md` (усилен).
 - **Добавленные тесты:** `test_assistant_context_requires_auth_and_own_order`, `test_untrusted_review_stays_in_data_section`, `test_malicious_llm_decisions_are_rejected`.
